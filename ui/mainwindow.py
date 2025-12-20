@@ -7,6 +7,7 @@ from PySide2.QtWidgets import QMainWindow, QApplication, QFrame, QWidget, QMenu,
 
 from ui.mainwindow_raw import Ui_MainWindow
 from ui.widgets_hub import ColorDelegate
+from util.xml_handler import get_xml_str, xml_parser
 
 
 class MainWindow(QMainWindow, Ui_MainWindow):
@@ -180,61 +181,101 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.function_tree.setColumnWidth(3, desc_length)
         self.function_tree.setColumnWidth(5, test_msg_length)
 
+    def new_item(self, item_data, father_item=None):
+        if not isinstance(item_data, dict):
+            print(f"new_item error: 数据类型异常: {item_data}")
+            return
+
+        if not father_item:
+            father_item = self.model.invisibleRootItem()
+        # print(f"item_data: {item_data}")
+        item_check = QStandardItem()
+        item_check.setCheckState(Qt.Unchecked)
+        item_check.setCheckable(True)
+        item_title = QStandardItem(item_data["attrib"]["Title"])
+        item_result = QStandardItem("")
+        item_payload = QStandardItem(f"")
+        item_desc = QStandardItem(item_data["attrib"]["Desc"])
+        item_test_msg = QStandardItem(f"")
+        # 组装行
+        group_row = [item_check, item_title, item_payload, item_desc, item_result, item_test_msg]
+        for item in group_row:
+            if group_row[2] == item:
+                continue
+            item.setEditable(False)
+        # 添加到父节点
+        father_item.appendRow(group_row)
+        if 'ItemList' in item_data:
+            parent = father_item.child(father_item.rowCount() - 1)
+            for new_item_data in item_data["ItemList"]:
+                self.new_item(new_item_data, parent)
+
     def update_test_items(self):
+        xml_path = r"D:\tmp\config.xml"
+        ret, xml_data = get_xml_str(xml_path)
+        if not ret:
+            print(f"error:{xml_data}")
+            return
+        ret = xml_parser(xml_data)
         # 获取模型的根节点（正确方式）
-        root_item = self.model.invisibleRootItem()
-        for i in range(200):
-            # 一级节点：测试组1
-            group1_check = QStandardItem()
-            group1_check.setCheckState(Qt.Unchecked)
-            group1_check.setCheckable(True)
-            group1 = QStandardItem(f"测试组{i+1}")
-            group1_result = QStandardItem("")
-            group1_payload = QStandardItem(f"")
-            group1_desc = QStandardItem(f"{i + 1}")
-            group1_test_msg = QStandardItem(f"")
-            # 组装测试组1的行
-            group1_row = [group1_check, group1, group1_payload, group1_desc, group1_result, group1_test_msg]
-            for item in group1_row:
-                if group1_row[2] == item:
-                    continue
-                item.setEditable(False)
-            # 添加到根节点
-            root_item.appendRow(group1_row)
-            # 获取刚添加的测试组1节点（直接通过rowCount获取最后一行）
-            group1_parent = root_item.child(root_item.rowCount() - 1)
+        # root_item = self.model.invisibleRootItem()
 
-            # 为测试组1添加子节点：登录测试
-            login_test_check = QStandardItem()
-            login_test_check.setCheckState(Qt.Unchecked)
-            login_test_check.setCheckable(True)
-            login_test = QStandardItem("登录测试")
-            login_result = QStandardItem("")
-            login_payload = QStandardItem(f"")
-            login_desc = QStandardItem("用户名密码正确，登录流程正常")
-            login_test_msg = QStandardItem("")
-            login_item = [login_test_check, login_test, login_payload, login_desc, login_result, login_test_msg]
-            for item in login_item:
-                if login_item[2] == item:
-                    continue
-                item.setEditable(False)
-            group1_parent.appendRow(login_item)
+        for item_data in ret:
+            self.new_item(item_data)
 
-            # 为测试组1添加子节点：登出测试
-            logout_test_check = QStandardItem()
-            logout_test_check.setCheckState(Qt.Unchecked)
-            logout_test_check.setCheckable(True)
-            logout_test = QStandardItem("登出测试")
-            logout_result = QStandardItem("")
-            logout_payload = QStandardItem("")
-            logout_desc = QStandardItem("登出后未正确清除会话信息")
-            logout_test_msg = QStandardItem("")
-            logout_item = [logout_test_check, logout_test, logout_payload, logout_desc, logout_result, logout_test_msg]
-            for item in logout_item:
-                if logout_item[2] == item:
-                    continue
-                item.setEditable(False)
-            group1_parent.appendRow(logout_item)
+
+        # for i in range(200):
+        #     # 一级节点：测试组1
+        #     group1_check = QStandardItem()
+        #     group1_check.setCheckState(Qt.Unchecked)
+        #     group1_check.setCheckable(True)
+        #     group1 = QStandardItem(f"测试组{i+1}")
+        #     group1_result = QStandardItem("")
+        #     group1_payload = QStandardItem(f"")
+        #     group1_desc = QStandardItem(f"{i + 1}")
+        #     group1_test_msg = QStandardItem(f"")
+        #     # 组装测试组1的行
+        #     group1_row = [group1_check, group1, group1_payload, group1_desc, group1_result, group1_test_msg]
+        #     for item in group1_row:
+        #         if group1_row[2] == item:
+        #             continue
+        #         item.setEditable(False)
+        #     # 添加到根节点
+        #     root_item.appendRow(group1_row)
+        #     # 获取刚添加的测试组1节点（直接通过rowCount获取最后一行）
+        #     group1_parent = root_item.child(root_item.rowCount() - 1)
+        #
+        #     # 为测试组1添加子节点：登录测试
+        #     login_test_check = QStandardItem()
+        #     login_test_check.setCheckState(Qt.Unchecked)
+        #     login_test_check.setCheckable(True)
+        #     login_test = QStandardItem("登录测试")
+        #     login_result = QStandardItem("")
+        #     login_payload = QStandardItem(f"")
+        #     login_desc = QStandardItem("用户名密码正确，登录流程正常")
+        #     login_test_msg = QStandardItem("")
+        #     login_item = [login_test_check, login_test, login_payload, login_desc, login_result, login_test_msg]
+        #     for item in login_item:
+        #         if login_item[2] == item:
+        #             continue
+        #         item.setEditable(False)
+        #     group1_parent.appendRow(login_item)
+        #
+        #     # 为测试组1添加子节点：登出测试
+        #     logout_test_check = QStandardItem()
+        #     logout_test_check.setCheckState(Qt.Unchecked)
+        #     logout_test_check.setCheckable(True)
+        #     logout_test = QStandardItem("登出测试")
+        #     logout_result = QStandardItem("")
+        #     logout_payload = QStandardItem("")
+        #     logout_desc = QStandardItem("登出后未正确清除会话信息")
+        #     logout_test_msg = QStandardItem("")
+        #     logout_item = [logout_test_check, logout_test, logout_payload, logout_desc, logout_result, logout_test_msg]
+        #     for item in logout_item:
+        #         if logout_item[2] == item:
+        #             continue
+        #         item.setEditable(False)
+        #     group1_parent.appendRow(logout_item)
 
 
 if __name__ == '__main__':

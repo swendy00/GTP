@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ItemData>
+    <Item Title="1.Exit Sleep Mode" Desc="退出休眠模式">
+        <Req>D0D2C5C200250003040000B2232305001DF70400000009000000FFFFFFFFFFFFFFFF0040409F686B40</Req>
+        <Rsp Param="">
+            <Expected>
+                <Total>D0D2C5C2002000030400005923230500442104000200040012000000000040401786143E</Total>
+                <Payload>00000000</Payload>
+            </Expected>
+        </Rsp>
+    </Item>
+    <Item Title="2.Reboot" Desc="重启">
+        <Req>D0D2C5C2001E0003040000A72323060044F20000000002004800200440408E9ECB57</Req>
+        <Rsp Param="">
+            <Expected>
+                <Total>D0D2C5C2001C0003040000C923230600000000000200000048004040464474D4</Total>
+                <Payload></Payload>
+            </Expected>
+        </Rsp>
+    </Item>
+    <ItemList Title="23.SET LED" Desc="设置LED开启/关闭">
+        <Item Title="23.1 SET LED0 ON" Desc="开启LED0(白灯)">
+            <Req>D0D2C5C2001E0003040000A72323060069220C00000002000000000140403E2C4DC4</Req>
+            <Rsp Param="">
+                <Expected>
+                    <Total>D0D2C5C2001C0003040000C92323060000000C000200000071004040E3136B43</Total>
+                    <Payload></Payload>
+                </Expected>
+            </Rsp>
+        </Item>
+        <Item Title="23.2 SET LED0 OFF" Desc="关闭LED0(白灯)">
+            <Req>D0D2C5C2001E0003040000A723230600FF120C00000002000000000040401E33F5DF</Req>
+            <Rsp Param="">
+                <Expected>
+                    <Total>D0D2C5C2001C0003040000C92323060000000C000200000071004040E3136B43</Total>
+                    <Payload></Payload>
+                </Expected>
+            </Rsp>
+        </Item>
+        <Item Title="23.3 SET LED1 ON" Desc="开启LED1(红灯)">
+            <Req>D0D2C5C2001E0003040000A72323060028130C00000002001500010140405EFAB329</Req>
+            <Rsp Param="">
+                <Expected>
+                    <Total>D0D2C5C2001C0003040000C92323060000000C000200000071004040E3136B43</Total>
+                    <Payload></Payload>
+                </Expected>
+            </Rsp>
+        </Item>
+        <Item Title="23.4 SET LED1 OFF" Desc="关闭LED1(红灯)">
+            <Req>D0D2C5C2001E0003040000A723230600BE230C000000020000000100404056761061</Req>
+            <Rsp Param="">
+                <Expected>
+                    <Total>D0D2C5C2001C0003040000C92323060000000C000200000071004040E3136B43</Total>
+                    <Payload></Payload>
+                </Expected>
+            </Rsp>
+        </Item>
+    </ItemList>
+</ItemData>
